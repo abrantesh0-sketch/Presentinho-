@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Um Presente 💜</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #c3aed6, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #4b2c5e;
+    }
+
+    .card {
+      background: white;
+      width: 92%;
+      max-width: 480px;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(120, 80, 150, 0.25);
+      text-align: center;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      color: #7a4fa3;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: 20px 0 10px;
+      color: #6b3f8f;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    button {
+      background: #a678d1;
+      border: none;
+      border-radius: 30px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .hidden { display: none; }
+
+    .counter {
+      background: #f4ecfa;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #5a2d82;
+      margin-bottom: 20px;
+    }
+
+    .heart {
+      font-size: 2.4rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1 id="title">Meu amor 💜</h1>
+
+    <div id="step1">
+      <p>
+        Esse não é só um site…  
+        é um pedacinho do carinho que eu sinto por você.
+      </p>
+      <button onclick="nextStep()">Abrir o presente 💝</button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <h2>Vce é a minha vida por</h2>
+      <div id="counter" class="counter">calculando…</div>
+
+      <p>
+        Meu amor, desde o dia em que a gente se conheceu, eu nunca mais fui triste ao seu lado.
+        Há 8 meses atrás, nunca imaginei que eu iria conhecer alguém tão especial pra mim igual vce,
+        te agradeço por ser essa garota que eu amo tanto, que se preocupa comigo,
+        faz presentinhos pra me agradar (Adoro, rs), que me conhece mais do que qualquer pessoa,
+        talvez vce me conheça melhor do que minha própria família, e eu amo ter vce ao meu lado.
+      </p>
+
+      <p>
+        Quero que saiba que sempre que vce precisar de mim,
+        eu sempre estarei lá por vce, sempre vou te apoiar,
+        e sempre estarei ao seu lado.
+      </p>
+
+      <p>
+        Esse ano pra mim não foi um dos melhores,
+        mas eu ganhei o melhor presente da minha vida,
+        que foi ter uma pessoa tão incrível como vce,
+        a garota que eu durmo e acordo pensando,
+        que eu sempre elogio,
+        e sempre penso em vce quando vou pra algum lugar.
+      </p>
+
+      <p>
+        Nunca vou encontrar alguém tão especial como vce,
+        que me faz tão bem igual vce me faz todos os dias.
+        Eu amo cada detalhe seu:
+        seus olhos, sorriso, voz, risada, cabelo…
+        tudo em vce me encanta.
+      </p>
+
+      <p>
+        Quando eu passo por um momento difícil,
+        o seu abraço é o que me conforta.
+        Quando te abraço, todos os problemas simplesmente somem,
+        porque vce é o meu porto seguro.
+      </p>
+
+      <p>
+        Quando eu saio de algum lugar que esteja com vce,
+        a primeira coisa que eu sinto é saudade de vce, meu bem.
+      </p>
+
+      <p>
+        Vce é a pessoa que eu mais confio,
+        que eu conto tudo do meu dia,
+        amo ouvir suas histórias,
+        seus áudios,
+        sua voz… tudo isso me conforta.
+      </p>
+
+      <p>
+        E é isso meu amor,
+        espero que tenha gostado do presentinho.
+        Fiz com todo o meu coração.
+      </p>
+
+      <p><strong>
+        Já tô com saudades…  
+        quero seu abraço 😞
+      </strong></p>
+
+      <div class="heart">💜</div>
+    </div>
+  </div>
+
+  <script>
+    function nextStep() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    // 9 de abril de 2025
+    const startDate = new Date(2025, 3, 9, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      let diff = Math.floor((now - startDate) / 1000);
+
+      const days = Math.floor(diff / 86400);
+      diff %= 86400;
+
+      const hours = Math.floor(diff / 3600);
+      diff %= 3600;
+
+      const minutes = Math.floor(diff / 60);
+      const seconds = diff % 60;
+
+      document.getElementById("counter").innerText =
+        `${days} dias, ${hours} horas, ${minutes} minutos e ${seconds} segundos`;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+  </script>
+</body>
+</html>
